@@ -6,89 +6,114 @@
 <title>Brajanowo - Serwer Minecraft</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
+:root{--g:#7dff4a;--g2:#4a9a2e;--st:#5b5b5b;--st-l:#9a9a9a;--st-d:#262626;--bg:#161616}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'VT323',monospace;font-size:22px;color:#f0e6d8;background:#1a0f24;overflow-x:hidden;image-rendering:pixelated}
-.sky{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,#120826 0%,#3b1450 45%,#8a3a1a 75%,#2f2416 76%,#1c1610 100%)}
-.sun{position:fixed;top:40px;right:60px;width:70px;height:70px;background:#ffe9a8;border-radius:50%;box-shadow:0 0 0 8px rgba(255,233,168,.25),0 0 60px rgba(255,160,40,.5);z-index:-3;animation:pulse 3s infinite steps(4)}
-@keyframes pulse{50%{box-shadow:0 0 0 16px rgba(255,233,168,.12),0 0 80px rgba(255,140,30,.6)}}
-.bat{position:fixed;z-index:-2;top:90px;width:26px;height:8px;background:#0b0611;animation:fly 18s linear infinite}
-.bat::before,.bat::after{content:"";position:absolute;top:-6px;width:10px;height:10px;background:#0b0611}
-.bat::before{left:-4px}.bat::after{right:-4px}
-.bat.b2{top:170px;animation-duration:26s;animation-delay:-9s}
-@keyframes fly{from{transform:translateX(-80px)}to{transform:translateX(110vw) translateY(40px)}}
-.particle{position:fixed;width:4px;height:4px;background:#ff8a1f;z-index:-1;animation:floatup linear infinite;opacity:.8}
-@keyframes floatup{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-100vh) translateX(20px);opacity:0}}
-.pixel-panel{background:#4a3a5a;border-top:4px solid #8a72a0;border-left:4px solid #8a72a0;border-right:4px solid #1f1528;border-bottom:4px solid #1f1528;box-shadow:0 0 0 4px #0d0812}
-header{position:relative;text-align:center;padding:70px 20px 50px;background:repeating-linear-gradient(0deg,#3a2210 0 8px,#2e1a0c 8px 16px);border-bottom:8px solid #0d0812}
-header::before,header::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#ff7a1a 0 14px,#c9560a 14px 28px,#7a2e6a 28px 42px)}
-header::before{top:0}header::after{bottom:0}
-.logo-title{font-family:'Press Start 2P',monospace;font-size:44px;color:#ff8a1f;text-shadow:4px 4px 0 #2a0f3a,8px 8px 0 rgba(0,0,0,.4);letter-spacing:2px;animation:bounce 2.5s ease-in-out infinite}
+body{font-family:'VT323',monospace;font-size:22px;color:#f2f2f2;background:#142414;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,#3f8fe6 0%,#8cc8ff 50%,#d4eeff 72%,#5cb83a 73%,#3f8a28 78%,#6b4a2a 79%,#3a2714 100%)}
+.sun{position:fixed;top:40px;right:60px;width:70px;height:70px;background:#fff6b0;box-shadow:0 0 0 8px rgba(255,246,176,.35),0 0 60px rgba(255,240,150,.7);z-index:-3}
+.cloud{position:fixed;z-index:-2;height:34px;width:120px;background:#fff;opacity:.92;box-shadow:30px -18px 0 0 #fff,70px -4px 0 0 #fff;animation:drift 70s linear infinite;top:110px}
+.cloud.c2{top:200px;animation-duration:100s;animation-delay:-40s;transform:scale(.8)}
+@keyframes drift{from{left:-220px}to{left:110vw}}
+.pixel-panel{background:linear-gradient(180deg,#656565,#555);border-top:4px solid var(--st-l);border-left:4px solid var(--st-l);border-right:4px solid var(--st-d);border-bottom:4px solid var(--st-d);box-shadow:0 0 0 4px #0d0d0d,0 8px 0 4px rgba(0,0,0,.35)}
+header{position:relative;text-align:center;padding:80px 20px 56px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.55)),repeating-linear-gradient(0deg,#6b4a2a 0 8px,#5a3d20 8px 16px);border-bottom:8px solid #0d0d0d}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,#5cb83a 0 16px,#4a9a2e 16px 32px)}
+.logo-title{font-family:'Press Start 2P',monospace;font-size:48px;color:var(--g);text-shadow:4px 4px 0 #1f3d12,8px 8px 0 rgba(0,0,0,.45);letter-spacing:3px;animation:bounce 2.6s ease-in-out infinite}
 @keyframes bounce{50%{transform:translateY(-8px)}}
-.event{margin-top:18px;font-family:'Press Start 2P',monospace;font-size:13px;color:#b7ff5a;text-shadow:2px 2px 0 #1a0f24;animation:flick 3s infinite}
-@keyframes flick{0%,100%{opacity:1}92%{opacity:1}94%{opacity:.3}96%{opacity:1}98%{opacity:.4}}
-.logo-sub{margin-top:20px;font-size:26px;color:#e0c8f0}
-.ip-box{display:inline-block;margin-top:26px;padding:12px 26px;font-family:'Press Start 2P',monospace;font-size:14px;color:#fff;background:#2a1838;border:3px solid;border-color:#6a4a80 #000 #000 #6a4a80;cursor:pointer;transition:transform .1s}
+.logo-sub{margin:18px auto 0;font-size:26px;color:#eaf7e2;max-width:640px}
+.hero-row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}
+.ip-box{padding:12px 24px;font-family:'Press Start 2P',monospace;font-size:13px;color:#fff;background:#2b2b2b;border:3px solid;border-color:#888 #000 #000 #888;cursor:pointer;transition:transform .1s}
 .ip-box:hover{transform:scale(1.05)}
+.srv{padding:10px 16px;font-size:20px;background:#1a1a1a;border:3px solid #444;display:flex;align-items:center;gap:8px}
+.dot{display:inline-block;width:12px;height:12px;background:#777}
+.dot.on{background:#4aff4a;box-shadow:0 0 8px #4aff4a}.dot.off{background:#ff5a4a}
 .achievement{position:fixed;top:20px;left:50%;transform:translate(-50%,-120px);background:#1a1a1a;border:3px solid #444;padding:12px 20px;display:flex;align-items:center;gap:14px;z-index:999;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
 .achievement.show{transform:translate(-50%,0)}
-.achievement .icon{width:32px;height:32px;background:#ff8a1f;border:2px solid #a34d00;flex-shrink:0}
-.txt-small{font-family:'Press Start 2P';font-size:10px;color:#ff8a1f}.txt-big{font-size:20px;color:#fff}
-nav{position:sticky;top:0;z-index:100;display:flex;justify-content:center;gap:6px;background:#1f1528;padding:10px;border-bottom:6px solid #0d0812;flex-wrap:wrap}
-.tab-btn,.btn{font-family:'Press Start 2P',monospace;font-size:12px;color:#f0e6d8;background:#5a4a6a;border:3px solid;border-color:#8a72a0 #1f1528 #1f1528 #8a72a0;padding:14px 18px;cursor:pointer;transition:background .15s,transform .1s}
-.tab-btn:hover,.btn:hover{background:#75608a;transform:translateY(-2px)}
-.tab-btn.active{background:#ff7a1a;border-color:#ffb066 #7a3500 #7a3500 #ffb066;color:#fff}
-.btn.small{font-size:10px;padding:8px 12px}.btn.red{background:#8a2a2a}
-main{max-width:1000px;margin:0 auto;padding:50px 20px 80px}
+.achievement .icon{width:32px;height:32px;background:#5cb83a;border:2px solid #2d6b16;flex-shrink:0}
+.txt-small{font-family:'Press Start 2P';font-size:10px;color:var(--g)}.txt-big{font-size:20px;color:#fff}
+nav{position:sticky;top:0;z-index:100;display:flex;justify-content:center;gap:6px;background:#222;padding:10px;border-bottom:6px solid #0d0d0d;flex-wrap:wrap}
+.tab-btn,.btn{font-family:'Press Start 2P',monospace;font-size:12px;color:#f2f2f2;background:#6b6b6b;border:3px solid;border-color:#a0a0a0 #262626 #262626 #a0a0a0;padding:14px 18px;cursor:pointer;transition:background .15s,transform .1s}
+.tab-btn:hover,.btn:hover{background:#858585;transform:translateY(-2px)}
+.tab-btn.active{background:var(--g2);border-color:#8fe06a #235c10 #235c10 #8fe06a;color:#fff}
+.btn.small{font-size:10px;padding:9px 12px}.btn.red{background:#9a2a2a;border-color:#d06a6a #4a1010 #4a1010 #d06a6a}.btn.green{background:var(--g2);border-color:#8fe06a #235c10 #235c10 #8fe06a}
+main{max-width:1040px;margin:0 auto;padding:50px 20px 80px}
 section{display:none;animation:fade .4s ease}section.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
-h2.section-title{font-family:'Press Start 2P',monospace;font-size:26px;color:#ff8a1f;text-align:center;margin-bottom:36px;text-shadow:3px 3px 0 #0d0812}
+h2.section-title{font-family:'Press Start 2P',monospace;font-size:26px;color:var(--g);text-align:center;margin-bottom:36px;text-shadow:3px 3px 0 #111;line-height:1.4}
 .info-card{padding:28px;margin-bottom:26px;line-height:1.6}.info-card p{margin-bottom:12px}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:30px}
-.stat-block{padding:20px;text-align:center}
-.stat-block .num{font-family:'Press Start 2P';font-size:22px;color:#ff8a1f;display:block;margin-bottom:10px}
-.grass-strip{height:22px;margin:34px 0;background:repeating-linear-gradient(90deg,#ff7a1a 0 22px,#c9560a 22px 44px);border-top:4px solid #ffb066;border-bottom:4px solid #3a1a08}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:24px}
+.stat-block{padding:20px 14px;text-align:center}
+.stat-block .num{font-family:'Press Start 2P';font-size:20px;color:var(--g);display:block;margin-bottom:10px;word-break:break-all}
+.grass-strip{height:22px;margin:34px 0;background:repeating-linear-gradient(90deg,#5cb83a 0 22px,#4a9a2e 22px 44px);border-top:4px solid #8fe06a;border-bottom:4px solid #3a2410}
 .leaderboard{display:flex;flex-direction:column;gap:16px}
-.lb-row{display:flex;align-items:center;gap:20px;padding:16px 22px;background:#3a2a4a;border:3px solid;border-color:#6a4a80 #1f1528 #1f1528 #6a4a80;position:relative;overflow:hidden}
-.lb-rank{font-family:'Press Start 2P';font-size:22px;width:50px;text-align:center;flex-shrink:0}
-.lb-row.rank1{background:#5c3a1a;border-color:#ff8a1f #6b3a10 #6b3a10 #ff8a1f}
-.rank1 .lb-rank{color:#ff8a1f}.rank2 .lb-rank{color:#c9c9c9}
-.lb-avatar{width:44px;height:44px;background:#7a4a9a;border:2px solid #0d0812;flex-shrink:0}
-.lb-name{font-size:26px;flex-grow:1}
-.lb-badge{font-family:'Press Start 2P';font-size:10px;padding:6px 10px;background:#7a2a2a;color:#fff}
-.rank1 .lb-badge{background:#c9560a}
-.admin-grid,.rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.admin-card{padding:26px 20px;text-align:center;transition:transform .2s}
+.lb-row{display:flex;align-items:center;gap:20px;padding:14px 22px;background:#4a4a4a;border:3px solid;border-color:#888 #222 #222 #888}
+.lb-rank{font-family:'Press Start 2P';font-size:22px;width:56px;text-align:center;flex-shrink:0}
+.lb-row.rank1{background:linear-gradient(90deg,#6b5a1a,#4a4a4a);border-color:#ffd24a #6b5a10 #6b5a10 #ffd24a}
+.rank1 .lb-rank{color:#ffd24a}.rank2 .lb-rank{color:#d0d0d0}
+.lb-avatar{width:56px;height:56px;background:#333;border:2px solid #111;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.lb-name{font-size:28px;flex-grow:1}
+.lb-badge{font-family:'Press Start 2P';font-size:10px;padding:7px 10px;background:#7a2a2a;color:#fff}
+.rank1 .lb-badge{background:#b8860b}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.admin-card{padding:24px 18px;text-align:center;transition:transform .2s}
 .admin-card:hover{transform:translateY(-8px) rotate(-1deg)}
-.admin-skin{width:80px;height:80px;margin:0 auto 18px;background:linear-gradient(160deg,#ff9a3a,#a34d00);border:3px solid #0d0812;position:relative}
-.admin-skin::before{content:"";position:absolute;top:22px;left:14px;width:14px;height:8px;background:#0d0812;box-shadow:38px 0 0 0 #0d0812}
-.admin-name{font-family:'Press Start 2P';font-size:16px;color:#fff;margin-bottom:10px}
-.admin-role{display:inline-block;padding:5px 14px;background:#c9560a;color:#fff}
-.rank-card{padding:24px 20px;text-align:center}
-.rank-card.hw{background:#3a1f0a;border-color:#ff8a1f #6b3a10 #6b3a10 #ff8a1f;box-shadow:0 0 0 4px #0d0812,0 0 24px rgba(255,138,31,.45)}
-.pumpkin{width:64px;height:56px;margin:0 auto 14px;background:#ff8a1f;border:3px solid #7a3500;position:relative}
-.pumpkin::before{content:"";position:absolute;top:14px;left:10px;width:12px;height:12px;background:#1a0f24;box-shadow:26px 0 0 #1a0f24,10px 22px 0 6px #1a0f24}
-.rank-name{font-family:'Press Start 2P';font-size:14px;color:#ff8a1f;margin-bottom:12px;line-height:1.5}
-.rank-price{font-size:26px;color:#b7ff5a;margin:10px 0 16px}
-.rank-tag{display:inline-block;font-family:'Press Start 2P';font-size:9px;background:#7a2e6a;padding:5px 8px;margin-bottom:12px}
+.admin-skin{height:190px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 70%,#4d4d4d,#2f2f2f);border:3px solid #111}
+.admin-name{font-family:'Press Start 2P';font-size:15px;color:#fff;margin-bottom:12px;word-break:break-all}
+.admin-role{display:inline-block;padding:5px 14px;background:var(--g2);color:#fff}
+.skin{image-rendering:pixelated;max-width:100%;max-height:100%;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.4))}
+.skin-fb{font-family:'Press Start 2P';font-size:12px;color:#aaa;text-align:center;padding:10px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
 .modal.show{display:flex}
-.modal-box{padding:28px;max-width:420px;text-align:center}
+.modal-box{padding:28px;max-width:440px;text-align:center}
 .modal-box p{margin-bottom:18px;font-size:24px}
 .ann{padding:20px 22px;margin-bottom:18px}
-.ann h3{font-family:'Press Start 2P';font-size:14px;color:#ff8a1f;margin-bottom:10px;line-height:1.5}
-.ann .date{font-size:17px;color:#b9a8c8;margin-bottom:8px}
+.ann h3{font-family:'Press Start 2P';font-size:14px;color:var(--g);margin-bottom:10px;line-height:1.5}
+.ann .date{font-size:17px;color:#c4c4c4;margin-bottom:8px}
 .ann p{white-space:pre-wrap;line-height:1.4}
 .ann .acts{margin-top:14px;display:flex;gap:10px}
-input,textarea{width:100%;font-family:'VT323',monospace;font-size:22px;padding:10px;background:#1f1528;color:#fff;border:3px solid #6a4a80;margin-bottom:12px}
-.panel{padding:22px;margin-bottom:26px}
-.status{font-size:17px;color:#b9a8c8;text-align:center;margin-top:14px}
-footer{text-align:center;padding:26px;background:#0d0812;font-size:18px;color:#8a7a9a;border-top:6px solid #1f1528}
-@media(max-width:600px){.logo-title{font-size:26px}.tab-btn{font-size:9px;padding:10px 8px}h2.section-title{font-size:18px}.event{font-size:10px}}
+input,textarea,select{width:100%;font-family:'VT323',monospace;font-size:22px;padding:10px;background:#2b2b2b;color:#fff;border:3px solid #777;margin-bottom:12px}
+.panel{padding:24px;margin-bottom:28px}
+.status{font-size:17px;color:#c4c4c4;text-align:center;margin-top:14px}
+footer{text-align:center;padding:26px;background:#111;font-size:18px;color:#999;border-top:6px solid #2b2b2b}
+/* konto */
+.acc-top{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.acc-skin{width:170px;height:260px;background:radial-gradient(circle at 50% 75%,#4d4d4d,#2a2a2a);border:3px solid #111;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acc-main{flex:1;min-width:240px}
+.acc-name{font-family:'Press Start 2P';font-size:20px;color:#fff;margin-bottom:14px;word-break:break-all}
+.chip{display:inline-block;padding:5px 12px;margin:0 8px 8px 0;background:var(--g2);color:#fff}
+.chip.gray{background:#6b6b6b}.chip.bad{background:#b03030}
+.rows{margin-top:22px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:2px solid #3f3f3f}
+.row:last-child{border-bottom:0}.row span:first-child{color:#c9c9c9}.row span:last-child{text-align:right}
+.bar{height:20px;background:#2b2b2b;border:3px solid #111;margin-top:10px;width:100%;position:relative}
+.bar i{display:block;height:100%;transition:width .6s}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(0,0,0,.5) 18px 20px)}
+.risk-low{color:#7dff4a}.risk-mid{color:#ffd24a}.risk-high{color:#ff6a5a}
+.bg-low{background:#4a9a2e}.bg-mid{background:#d4a017}.bg-high{background:#c0392b}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px}
+.tbl th,.tbl td{padding:9px 10px;text-align:left;border-bottom:2px solid #3f3f3f;font-size:20px;vertical-align:middle}
+.tbl th{font-family:'Press Start 2P';font-size:9px;color:var(--g)}
+.tbl tr:hover td{background:rgba(255,255,255,.05)}
+.tbl-wrap{overflow-x:auto}
+.who{display:flex;align-items:center;gap:10px}
+.who .head{width:34px;height:34px;background:#333;border:2px solid #111;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sub-title{font-family:'Press Start 2P';font-size:13px;color:var(--g);margin-bottom:6px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.lbl{font-size:18px;color:#c9c9c9;display:block;margin-bottom:4px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.banscreen{position:fixed;inset:0;z-index:900;background:radial-gradient(circle at 50% 30%,#5a1010,#1a0505);display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.banscreen.show{display:flex}
+.ban-box{max-width:520px;width:100%;padding:30px;text-align:center;background:#2a0d0d;border:4px solid #d06a6a;box-shadow:0 0 0 4px #000,0 0 40px rgba(255,60,40,.5)}
+.ban-box h1{font-family:'Press Start 2P';font-size:24px;color:#ff6a5a;margin-bottom:18px;text-shadow:3px 3px 0 #000}
+.ban-box .rows{text-align:left}
+.ban-head{width:80px;height:80px;margin:0 auto 14px;background:#333;border:3px solid #111;display:flex;align-items:center;justify-content:center;filter:grayscale(1)}
+.ban-card{display:flex;gap:18px;align-items:center;padding:16px 20px;margin-bottom:16px;background:#4a2a2a;border:3px solid;border-color:#d06a6a #3a1010 #3a1010 #d06a6a}
+.ban-card .ban-head{margin:0;width:64px;height:64px;flex-shrink:0}
+@media(max-width:600px){.logo-title{font-size:26px}.tab-btn{font-size:9px;padding:10px 8px}h2.section-title{font-size:18px}.grid2{grid-template-columns:1fr}.acc-skin{margin:0 auto}}
 </style>
 </head>
 <body>
-<div class="sky"></div><div class="sun"></div><div class="bat"></div><div class="bat b2"></div><div id="particles"></div>
+<div class="sky"></div><div class="sun"></div><div class="cloud"></div><div class="cloud c2"></div>
 
 <div class="achievement" id="achievement"><div class="icon"></div><div><div class="txt-small">Osiągnięcie zdobyte!</div><div class="txt-big">Witaj w Brajanowie</div></div></div>
 
@@ -96,17 +121,20 @@ footer{text-align:center;padding:26px;background:#0d0812;font-size:18px;color:#8
 
 <header>
   <div class="logo-title">BRAJANOWO</div>
-  <div class="event">🎃 HALLOWEEN EVENT 🎃</div>
   <div class="logo-sub">Miasto, które rośnie od 2 lat. Dołącz do jego historii.</div>
-  <div class="ip-box" onclick="copyIP()">brajanowo123.aternos.me</div>
+  <div class="hero-row">
+    <div class="ip-box" onclick="copyIP()">brajanowo123.aternos.me</div>
+    <div class="srv"><span class="dot" id="srvDot"></span><span id="srvTxt">Sprawdzam serwer...</span></div>
+  </div>
 </header>
 
 <nav>
   <button class="tab-btn active" data-tab="home">Strona główna</button>
   <button class="tab-btn" data-tab="news">Ogłoszenia</button>
-  <button class="tab-btn" data-tab="ranks">Rangi</button>
   <button class="tab-btn" data-tab="pvp">PvP</button>
+  <button class="tab-btn" data-tab="bans">Bany</button>
   <button class="tab-btn" data-tab="admin">Administracja</button>
+  <button class="tab-btn" data-tab="account">Konto</button>
 </nav>
 
 <main>
@@ -121,7 +149,7 @@ footer{text-align:center;padding:26px;background:#0d0812;font-size:18px;color:#8
     <div class="stats-grid">
       <div class="stat-block pixel-panel"><span class="num">2 lata</span>historii serwera</div>
       <div class="stat-block pixel-panel"><span class="num">24/7</span>serwer online</div>
-      <div class="stat-block pixel-panel"><span class="num">Miasto</span></div>
+      <div class="stat-block pixel-panel"><span class="num">Miasto</span>nasz świat</div>
       <div class="stat-block pixel-panel"><span class="num">1.21.4</span>wersja Minecrafta</div>
     </div>
   </section>
@@ -136,49 +164,74 @@ footer{text-align:center;padding:26px;background:#0d0812;font-size:18px;color:#8
     <div class="panel pixel-panel" id="editor" style="display:none">
       <input id="annTitle" placeholder="Tytuł ogłoszenia">
       <textarea id="annText" rows="4" placeholder="Treść ogłoszenia"></textarea>
-      <button class="btn small" onclick="saveAnn()" id="saveBtn">Dodaj ogłoszenie</button>
-      <button class="btn small red" onclick="cancelEdit()">Anuluj</button>
-      <button class="btn small" onclick="lock()">Zablokuj</button>
+      <div class="btnrow">
+        <button class="btn small green" onclick="saveAnn()" id="saveBtn">Dodaj ogłoszenie</button>
+        <button class="btn small red" onclick="cancelEdit()">Anuluj</button>
+        <button class="btn small" onclick="lock()">Zablokuj</button>
+      </div>
     </div>
     <div class="status" id="syncStatus"></div>
   </section>
 
-  <section id="ranks">
-    <h2 class="section-title">Rangi</h2>
-    <div class="rank-grid">
-      <div class="rank-card pixel-panel hw">
-        <div class="rank-tag">HALLOWEEN</div>
-        <div class="pumpkin"></div>
-        <div class="rank-name">Władca Dyń</div>
-        <div>Limitowana ranga halloweenowa</div>
-        <div class="rank-price">50 000 Brajanowo kasy</div>
-        <button class="btn" onclick="buy('Władca Dyń')">Kup</button>
-      </div>
-    </div>
-  </section>
-
   <section id="pvp">
     <h2 class="section-title">Ranking PvP</h2>
-    <div class="leaderboard">
-      <div class="lb-row rank1"><div class="lb-rank">#1</div><div class="lb-avatar"></div><div class="lb-name">czarny_aniol</div><div class="lb-badge">MISTRZ ARENY</div></div>
-      <div class="lb-row rank2"><div class="lb-rank">#2</div><div class="lb-avatar"></div><div class="lb-name">yollby</div><div class="lb-badge">WICEMISTRZ</div></div>
-    </div>
+    <div class="leaderboard" id="pvpList"></div>
+  </section>
+
+  <section id="bans">
+    <h2 class="section-title">Lista banów</h2>
+    <div id="banList"></div>
   </section>
 
   <section id="admin">
     <h2 class="section-title">Administracja</h2>
-    <div class="admin-grid">
-      <div class="admin-card pixel-panel"><div class="admin-skin"></div><div class="admin-name">WilkzxPL</div><div class="admin-role">Właściciel</div></div>
-      <div class="admin-card pixel-panel"><div class="admin-skin"></div><div class="admin-name">czarny_aniol</div><div class="admin-role">Właściciel</div></div>
-      <div class="admin-card pixel-panel"><div class="admin-skin"></div><div class="admin-name">yollby</div><div class="admin-role">Właściciel</div></div>
+    <div class="admin-grid" id="adminCards"></div>
+  </section>
+
+  <section id="account">
+    <h2 class="section-title">Twoje konto</h2>
+    <div class="panel pixel-panel" id="loginBox">
+      <div class="sub-title">Logowanie</div>
+      <input id="loginNick" placeholder="Nick" autocomplete="username" autocapitalize="off">
+      <input id="loginPin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+      <button class="btn small green" onclick="login()">Zaloguj</button>
+    </div>
+    <div id="accCard"></div>
+    <div id="adminWrap" style="display:none">
+      <div class="panel pixel-panel">
+        <div class="sub-title">Panel administratora</div>
+        <div class="stats-grid" id="adminStats"></div>
+        <div class="tbl-wrap" id="adminTable"></div>
+        <div class="btnrow" style="margin-top:14px"><button class="btn small" onclick="refreshAdmin()">Odśwież</button></div>
+      </div>
+      <div class="panel pixel-panel" id="adminEditor">
+        <div class="sub-title">Zarządzanie graczem</div>
+        <div class="status" style="text-align:left;margin:0 0 14px">Kliknij „Edytuj" przy graczu w tabeli.</div>
+        <div class="grid2">
+          <div><span class="lbl">Gracz</span><input id="edNick" disabled></div>
+          <div><span class="lbl">Narażenie na bana (%)</span><input id="edRisk" type="number" min="0" max="100"></div>
+          <div><span class="lbl">Ranga</span><select id="edRank"><option>Gracz</option><option>Budowniczy</option><option>Moderator</option><option>Administrator</option><option>Właściciel</option></select></div>
+          <div><span class="lbl">Stan konta</span><select id="edBal"><option>Nikły</option><option>Normalny</option><option>Duży</option></select></div>
+          <div><span class="lbl">Ban na ile dni (0 = bezterminowo)</span><input id="edDays" type="number" min="0" value="3"></div>
+          <div><span class="lbl">Powód bana</span><input id="edReason" placeholder="np. griefing"></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn small green" onclick="adminSave()">Zapisz zmiany</button>
+          <button class="btn small red" onclick="adminBan()">Zbanuj</button>
+          <button class="btn small" onclick="adminUnban()">Odbanuj</button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
+
+<div class="banscreen" id="banScreen"></div>
 
 <footer>Brajanowo &copy; 2024-2026 - miasto pisane od nowa, każdego dnia.</footer>
 
 <script>
 const $=id=>document.getElementById(id);
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
 const tabs=document.querySelectorAll('.tab-btn'),sections=document.querySelectorAll('main section');
 tabs.forEach(b=>b.addEventListener('click',()=>{
   tabs.forEach(x=>x.classList.remove('active'));sections.forEach(s=>s.classList.remove('active'));
@@ -186,18 +239,192 @@ tabs.forEach(b=>b.addEventListener('click',()=>{
 }));
 window.addEventListener('load',()=>{const a=$('achievement');setTimeout(()=>a.classList.add('show'),400);setTimeout(()=>a.classList.remove('show'),4500)});
 function copyIP(){navigator.clipboard.writeText('brajanowo123.aternos.me').catch(()=>{});const b=document.querySelector('.ip-box'),o=b.textContent;b.textContent='Skopiowano!';setTimeout(()=>b.textContent=o,1200)}
-for(let i=0;i<18;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'vw';p.style.bottom='-10px';p.style.animationDuration=(8+Math.random()*10)+'s';p.style.animationDelay=Math.random()*10+'s';$('particles').appendChild(p)}
-
 function showModal(t){$('modalText').textContent=t;$('modal').classList.add('show')}
 function closeModal(){$('modal').classList.remove('show')}
-function buy(){showModal('Zgłoś się do administracji WilkzxPL')}
 
-// ---------- ogłoszenia ----------
-const LS='brajanowo_ann';
-let anns=[],editId=null,col=null,admin=false;
-function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}}
-function lsSet(){try{localStorage.setItem(LS,JSON.stringify(anns))}catch(e){}}
-function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+// ---------- skiny z Mojang (przez mc-heads / minotar, które pobierają skin z serwerów Mojang) ----------
+const SKIN_SRC=[
+  (n,t,s)=>`https://mc-heads.net/${t}/${encodeURIComponent(n)}/${s}`,
+  (n,t,s)=>t==='body'?`https://minotar.net/armor/body/${encodeURIComponent(n)}/${s}.png`:`https://minotar.net/avatar/${encodeURIComponent(n)}/${s}.png`
+];
+// nick na stronie -> konto Minecraft, z którego brany jest skin
+const SKINMAP={yollby:'Th3B0ulder'};
+function skin(n,t,s){const o=n;n=SKINMAP[n.toLowerCase()]||n;return `<img class="skin" src="${SKIN_SRC[0](n,t,s)}" alt="skin ${esc(o)}" loading="lazy" data-n="${esc(n)}" data-o="${esc(o)}" data-t="${t}" data-s="${s}" data-i="0" onerror="skinErr(this)">`}
+function skinErr(img){
+  const i=+img.dataset.i+1;
+  if(i<SKIN_SRC.length){img.dataset.i=i;img.src=SKIN_SRC[i](img.dataset.n,img.dataset.t,img.dataset.s)}
+  else{img.onerror=null;const d=document.createElement('div');d.className='skin-fb';d.textContent=img.dataset.o;img.replaceWith(d)}
+}
+
+// ---------- konta ----------
+const ACCOUNTS={
+  czarny_aniol:{pin:'6354',rank:'Właściciel',balance:'Duży',ban:2,status:'Aktywne',
+    info:[['Funkcja','Właściciel serwera'],['Ranking PvP','#1 - Mistrz Areny'],['Długość ewentualnego bana','3 dni']]},
+  yollby:{pin:'3539',rank:'Właściciel',balance:'Normalny',ban:2,status:'Normalne',
+    info:[['Funkcja','Właściciel serwera'],['Specjalizacja','Budowniczy'],['Ranking PvP','#2 - Wicemistrz']]},
+  nikodem123:{pin:'2424',rank:'Gracz',balance:'Nikły',ban:70,status:'Nikły',
+    info:[['Funkcja','Gracz'],['Uwaga','Wysokie ryzyko bana - zachowaj ostrożność']]},
+  kolega123:{pin:'2635',rank:'Gracz',balance:'Normalny',ban:6,status:'Normalne',
+    info:[['Funkcja','Gracz']]},
+  wilkzxpl:{pin:'67112',rank:'Administrator / Właściciel',balance:'Duży',ban:0,status:'Aktywne',admin:true,
+    info:[['Funkcja','Właściciel i administrator serwera'],['Dostęp','Panel administratora']]}
+};
+const DISPLAY={czarny_aniol:'czarny_aniol',yollby:'yollby',nikodem123:'nikodem123',kolega123:'kolega123',wilkzxpl:'WilkzxPL'};
+const FOREVER=32503680000000;
+const SK='brajanowo_user';
+let user=null,presence={},over={},editing=null;
+try{user=sessionStorage.getItem(SK)}catch(e){}
+if(user&&!ACCOUNTS[user])user=null;
+const riskCls=p=>p<10?'low':p<40?'mid':'high';
+const riskTxt=p=>p<10?'Niskie':p<40?'Średnie':'Wysokie';
+function eff(n){const b=ACCOUNTS[n],o=over[n]||{};const r={...b,...o};r.banned=!!(o.banUntil&&o.banUntil>Date.now());r.banUntil=o.banUntil||0;r.reason=o.reason||'';if(r.banned)r.status='Zbanowany';return r}
+const fmtBan=u=>u>=FOREVER?'bezterminowo':new Date(u).toLocaleString('pl-PL');
+function fmtLeft(u){
+  if(u>=FOREVER)return 'bezterminowo';
+  let s=Math.max(0,Math.floor((u-Date.now())/1000));
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  return (d?d+' d ':'')+h+' godz '+m+' min '+s+' s';
+}
+function isOnline(n){return presence[n]&&Date.now()-presence[n]<75000}
+function headCell(n,size){return `<div class="who"><div class="head">${skin(DISPLAY[n]||n,'avatar',size||34)}</div><span>${esc(DISPLAY[n]||n)}</span></div>`}
+
+function renderStatic(){
+  $('pvpList').innerHTML=[['czarny_aniol','#1','MISTRZ ARENY','rank1'],['yollby','#2','WICEMISTRZ','rank2']].map(r=>
+    `<div class="lb-row ${r[3]}"><div class="lb-rank">${r[1]}</div><div class="lb-avatar">${skin(r[0],'avatar',56)}</div><div class="lb-name">${r[0]}</div><div class="lb-badge">${r[2]}</div></div>`).join('');
+  $('adminCards').innerHTML=['WilkzxPL','czarny_aniol','yollby'].map(n=>
+    `<div class="admin-card pixel-panel"><div class="admin-skin">${skin(n,'body',170)}</div><div class="admin-name">${n}</div><div class="admin-role">Właściciel</div></div>`).join('');
+}
+
+const fmtDays=a=>a.banUntil>=FOREVER?'bezterminowo':((a.days||Math.max(1,Math.round((a.banUntil-(a.at||Date.now()))/86400000)))+' dni');
+let banSeen=null;
+function renderBanScreen(){
+  const el=$('banScreen');
+  if(!user){el.classList.remove('show');return}
+  const a=eff(user);
+  if(!a.banned||ACCOUNTS[user].admin||banSeen===user+a.banUntil){el.classList.remove('show');return}
+  el.innerHTML=`<div class="ban-box"><h1>ZBANOWANY</h1><div class="ban-head">${skin(DISPLAY[user],'avatar',80)}</div>
+    <div style="font-size:26px;margin-bottom:14px">${esc(DISPLAY[user])}, Twoje konto zostało zbanowane.</div>
+    <div class="rows">
+      <div class="row"><span>Powód</span><span>${esc(a.reason||'brak podanego powodu')}</span></div>
+      <div class="row"><span>Długość bana</span><span>${esc(fmtDays(a))}</span></div>
+      <div class="row"><span>Pozostało</span><span class="ban-left risk-high" data-until="${a.banUntil}">${fmtLeft(a.banUntil)}</span></div>
+      <div class="row"><span>Wygasa</span><span>${esc(fmtBan(a.banUntil))}</span></div>
+      <div class="row"><span>Nałożył</span><span>${esc(a.by||'administracja')}</span></div>
+      ${a.at?`<div class="row"><span>Data nałożenia</span><span>${esc(new Date(a.at).toLocaleString('pl-PL'))}</span></div>`:''}
+    </div>
+    <div class="status" style="margin:14px 0">Jeśli uważasz, że ban jest niesłuszny, zgłoś się do administracji (WilkzxPL) - tylko administrator może zdjąć bana.</div>
+    <div class="btnrow" style="justify-content:center"><button class="btn small" onclick="dismissBan()">Zamknij</button><button class="btn small red" onclick="doLogout()">Wyloguj</button></div></div>`;
+  el.classList.add('show');
+}
+function dismissBan(){banSeen=user+eff(user).banUntil;renderBanScreen()}
+function renderBans(){
+  const l=Object.keys(ACCOUNTS).filter(n=>eff(n).banned);
+  $('banList').innerHTML=l.length?l.map(n=>{const a=eff(n);return `<div class="ban-card"><div class="ban-head">${skin(DISPLAY[n],'avatar',64)}</div><div style="flex:1">
+    <div class="admin-name" style="margin-bottom:6px">${esc(DISPLAY[n])}</div>
+    <div>Powód: ${esc(a.reason||'brak podanego powodu')}</div>
+    <div>Długość: ${esc(fmtDays(a))} | Pozostało: <b class="ban-left risk-high" data-until="${a.banUntil}">${fmtLeft(a.banUntil)}</b></div>
+    <div>Nałożył: ${esc(a.by||'administracja')}</div></div></div>`}).join(''):'<div class="ann pixel-panel"><p>Brak aktywnych banów.</p></div>';
+}
+function renderAccount(){
+  renderBanScreen();renderBans();
+  const card=$('accCard');
+  if(!user){$('loginBox').style.display='block';card.innerHTML='';$('adminWrap').style.display='none';return}
+  $('loginBox').style.display='none';
+  const a=eff(user),c=riskCls(a.ban);
+  card.innerHTML=(a.banned?`<div class="panel pixel-panel" style="border-color:#d06a6a #4a1010 #4a1010 #d06a6a"><div class="sub-title risk-high">Twoje konto jest zbanowane</div>
+    <div style="font-size:26px;margin:8px 0">Pozostało: <b class="ban-left risk-high" data-until="${a.banUntil}">${fmtLeft(a.banUntil)}</b></div>
+    <div>Ban wygaśnie: ${esc(fmtBan(a.banUntil))}${a.reason?' | Powód: '+esc(a.reason):''}</div></div>`:'')+`<div class="panel pixel-panel"><div class="acc-top"><div class="acc-skin">${skin(DISPLAY[user],'body',220)}</div><div class="acc-main">
+    <div class="acc-name">${esc(DISPLAY[user])}</div>
+    <span class="chip">${esc(a.rank)}</span><span class="chip ${a.banned?'bad':'gray'}">Konto: ${esc(a.status)}</span>
+    <div style="margin-top:8px"><button class="btn small red" onclick="doLogout()">Wyloguj</button></div>
+    <div class="rows">
+      <div class="row"><span>Ranga</span><span>${esc(a.rank)}</span></div>
+      <div class="row"><span>Stan konta</span><span>${esc(a.balance)}</span></div>
+      <div class="row"><span>Status konta</span><span>${esc(a.status)}</span></div>
+      <div class="row"><span>Narażenie na bana</span><span class="risk-${c}">${a.ban}% (${riskTxt(a.ban)})</span></div>
+      ${a.banned?`<div class="row"><span>Pozostało do końca bana</span><span class="ban-left risk-high" data-until="${a.banUntil}">${fmtLeft(a.banUntil)}</span></div><div class="row"><span>Ban do</span><span class="risk-high">${fmtBan(a.banUntil)}</span></div>${a.reason?`<div class="row"><span>Powód</span><span>${esc(a.reason)}</span></div>`:''}`:''}
+      ${a.info.map(i=>`<div class="row"><span>${esc(i[0])}</span><span>${esc(i[1])}</span></div>`).join('')}
+    </div>
+    <div class="bar"><i class="bg-${c}" style="width:${Math.max(a.ban,1)}%"></i></div></div></div></div>`;
+  const isAdm=!!ACCOUNTS[user].admin;
+  $('adminWrap').style.display=isAdm?'block':'none';
+  if(isAdm){renderAdmin();if(!admin){admin=true;$('codeBox').style.display='none';$('editor').style.display='block';render()}}
+}
+function renderAdmin(){
+  const names=Object.keys(ACCOUNTS),on=names.filter(isOnline),E=names.map(eff);
+  const avg=Math.round(E.reduce((s,x)=>s+x.ban,0)/names.length),top=names.reduce((m,n)=>eff(n).ban>eff(m).ban?n:m,names[0]);
+  const bans=E.filter(x=>x.banned).length;
+  $('adminStats').innerHTML=`
+    <div class="stat-block pixel-panel"><span class="num">${names.length}</span>kont</div>
+    <div class="stat-block pixel-panel"><span class="num">${on.length}</span>zalogowanych teraz</div>
+    <div class="stat-block pixel-panel"><span class="num">${bans}</span>aktywnych banów</div>
+    <div class="stat-block pixel-panel"><span class="num">${avg}%</span>średnie ryzyko bana</div>
+    <div class="stat-block pixel-panel"><span class="num" style="font-size:13px">${esc(DISPLAY[top])}</span>najwyższe ryzyko (${eff(top).ban}%)</div>`;
+  $('adminTable').innerHTML=`<table class="tbl"><tr><th>Gracz</th><th>Ranga</th><th>Stan konta</th><th>Status</th><th>Ban %</th><th>Aktywny</th><th></th></tr>
+    ${names.map(n=>{const x=eff(n),k=riskCls(x.ban);return `<tr><td>${headCell(n)}</td><td>${esc(x.rank)}</td><td>${esc(x.balance)}</td>
+      <td class="${x.banned?'risk-high':''}">${esc(x.status)}${x.banned?'<br><small>zostało: <span class="ban-left" data-until="'+x.banUntil+'">'+esc(fmtLeft(x.banUntil))+'</span></small>':''}</td>
+      <td><span class="risk-${k}">${x.ban}%</span><div class="bar" style="height:12px;margin-top:4px;border-width:2px"><i class="bg-${k}" style="width:${Math.max(x.ban,1)}%"></i></div></td>
+      <td><span class="dot ${isOnline(n)?'on':''}"></span> ${isOnline(n)?'zalogowany':'offline'}</td>
+      <td><button class="btn small" onclick="editUser('${n}')">Edytuj</button>${x.banned?` <button class="btn small green" onclick="quickUnban('${n}')">Odbanuj</button>`:''}</td></tr>`}).join('')}</table>`;
+}
+function editUser(n){
+  editing=n;const x=eff(n);
+  $('edNick').value=DISPLAY[n];$('edRisk').value=x.ban;
+  const setSel=(id,v)=>{const s=$(id);if(![...s.options].some(o=>o.text===v)){s.add(new Option(v,v))}s.value=v};
+  setSel('edRank',x.rank);setSel('edBal',x.balance);$('edReason').value=x.reason||'';
+  $('adminEditor').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function needEdit(){if(!editing){showModal('Najpierw kliknij „Edytuj" przy graczu.');return false}return true}
+async function adminSave(){
+  if(!needEdit())return;
+  const r=Math.max(0,Math.min(100,parseInt($('edRisk').value)||0)),rank=$('edRank').value,bal=$('edBal').value,n=editing;
+  await update(()=>{over[n]={...(over[n]||{}),ban:r,rank,balance:bal}});
+  showModal('Zapisano zmiany dla '+DISPLAY[n]);
+}
+async function adminBan(){
+  if(!needEdit())return;
+  const n=editing;
+  if(ACCOUNTS[n].admin){showModal('Nie można zbanować administratora.');return}
+  const d=Math.max(0,parseInt($('edDays').value)||0),until=d===0?FOREVER:Date.now()+d*86400000,reason=$('edReason').value.trim();
+  await update(()=>{over[n]={...(over[n]||{}),banUntil:until,reason,days:d,by:DISPLAY[user]||'administracja',at:Date.now()}});
+  showModal(DISPLAY[n]+' zbanowany ('+(d===0?'bezterminowo':d+' dni')+').');
+}
+async function adminUnban(){
+  if(!needEdit())return;
+  const n=editing;
+  await update(()=>{const o={...(over[n]||{})};['banUntil','reason','days','by','at'].forEach(k=>delete o[k]);over[n]=o});
+  showModal(DISPLAY[n]+' odbanowany.');
+}
+async function quickUnban(n){editing=n;await adminUnban()}
+async function refreshAdmin(){await load();renderAdmin()}
+
+async function login(){
+  const n=$('loginNick').value.trim().toLowerCase(),p=$('loginPin').value.trim(),a=ACCOUNTS[n];
+  if(!a||a.pin!==p){showModal('Zły nick lub PIN!');return}
+  await load();
+  const e=eff(n);
+  user=n;try{sessionStorage.setItem(SK,n)}catch(e){}
+  $('loginNick').value='';$('loginPin').value='';
+  renderAccount();heartbeat();
+}
+async function doLogout(silent){
+  const n=user;user=null;editing=null;try{sessionStorage.removeItem(SK)}catch(e){}
+  if(admin&&n&&ACCOUNTS[n]&&ACCOUNTS[n].admin){admin=false;$('codeBox').style.display='block';$('editor').style.display='none';render()}
+  renderAccount();
+  if(n){try{await load();delete presence[n];await push()}catch(e){}}
+}
+async function heartbeat(){
+  if(!user)return;
+  try{await load();presence[user]=Date.now();
+    for(const k in presence)if(Date.now()-presence[k]>600000)delete presence[k];
+    await push();if(ACCOUNTS[user].admin)renderAdmin()}catch(e){}
+}
+
+// ---------- ogłoszenia + synchronizacja ----------
+const LS='brajanowo_ann',LSO='brajanowo_over';
+let anns=[],editId=null,admin=false;
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(anns));localStorage.setItem(LSO,JSON.stringify(over))}catch(e){}}
 function render(){
   const l=$('annList');
   if(!anns.length){l.innerHTML='<div class="ann pixel-panel"><p>Brak ogłoszeń.</p></div>';return}
@@ -213,7 +440,6 @@ function editAnn(id){const a=anns.find(x=>x.id===id);if(!a)return;editId=id;$('a
 const BIN_ID="6ab28667ffd5d16053232e57";
 const ACCESS_KEY="$2a$10$9JYqjvB1XaqyzENSpkIHae6zMROxjSTIn8rzmTTG2NbBoPdZnqR/a";
 const API='https://api.jsonbin.io/v3/b/'+BIN_ID;
-const remote=true;
 async function jb(url,o){
   o.headers=o.headers||{};
   let r=await fetch(url,{...o,headers:{...o.headers,'X-Access-Key':ACCESS_KEY}});
@@ -227,23 +453,25 @@ async function load(){
     if(!r.ok)throw 0;
     const d=await r.json();
     anns=(d.announcements||[]).sort((a,b)=>b.ts-a.ts);
-    lsSet();render();setStatus('Synchronizacja na wszystkich urządzeniach: włączona.');
-  }catch(e){setStatus('Błąd połączenia z JSONBin - pokazuję wersję lokalną.')}
+    presence=d.presence||{};over=d.over||{};
+    lsSave();render();renderAccount();setStatus('Synchronizacja na wszystkich urządzeniach: włączona.');
+    return true;
+  }catch(e){setStatus('Błąd połączenia z JSONBin - pokazuję wersję lokalną.');return false}
 }
 async function push(){
-  const r=await jb(API,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({announcements:anns})});
+  const r=await jb(API,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({announcements:anns,presence,over})});
   if(!r.ok)throw 0;
 }
-async function mutate(fn){
-  if(remote)await load();
-  fn();lsSet();render();
-  if(remote){try{await push()}catch(e){showModal('Nie udało się zapisać w JSONBin')}}
+async function update(fn){
+  await load();
+  fn();lsSave();render();renderAccount();
+  try{await push()}catch(e){showModal('Nie udało się zapisać w JSONBin - zmiana jest tylko lokalna.')}
 }
 async function saveAnn(){
   const title=$('annTitle').value.trim(),text=$('annText').value.trim();
   if(!title||!text){showModal('Wpisz tytuł i treść');return}
   const id=editId||('a'+Date.now());
-  await mutate(()=>{
+  await update(()=>{
     const i=anns.findIndex(x=>x.id===id);
     const rec={id,title,text,ts:i>=0?anns[i].ts:Date.now()};
     if(i>=0)anns[i]=rec;else anns.unshift(rec);
@@ -252,11 +480,31 @@ async function saveAnn(){
 }
 async function delAnn(id){
   if(!confirm('Usunąć ogłoszenie?'))return;
-  await mutate(()=>{anns=anns.filter(x=>x.id!==id)});
+  await update(()=>{anns=anns.filter(x=>x.id!==id)});
 }
-anns=lsGet();render();
-if(remote){load();setInterval(load,30000)}
-else setStatus('Tryb lokalny: wklej BIN_ID i ACCESS_KEY z JSONBin, aby ogłoszenia synchronizowały się na wszystkich urządzeniach.');
+
+// ---------- status serwera ----------
+async function srvStatus(){
+  try{
+    const r=await fetch('https://api.mcsrvstat.us/3/brajanowo123.aternos.me');const d=await r.json();
+    if(d.online){$('srvDot').className='dot on';$('srvTxt').textContent='Online: '+((d.players&&d.players.online)||0)+'/'+((d.players&&d.players.max)||'?')+' graczy'}
+    else{$('srvDot').className='dot off';$('srvTxt').textContent='Serwer wyłączony (Aternos - uruchom go z panelu)'}
+  }catch(e){$('srvDot').className='dot';$('srvTxt').textContent='Status serwera niedostępny'}
+}
+
+anns=lsGet(LS)||[];over=lsGet(LSO)||{};
+renderStatic();render();renderAccount();srvStatus();setInterval(srvStatus,60000);
+load().then(heartbeat);
+setInterval(()=>{user?heartbeat():load()},30000);
+// odliczanie bana na żywo; po wygaśnięciu konto samo się odbanowuje
+setInterval(()=>{
+  let expired=false;
+  document.querySelectorAll('.ban-left').forEach(el=>{
+    const u=+el.dataset.until;
+    if(u<Date.now())expired=true;else el.textContent=fmtLeft(u);
+  });
+  if(expired){renderAccount()}
+},1000);
 </script>
 </body>
 </html>
