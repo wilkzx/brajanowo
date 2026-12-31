@@ -110,6 +110,37 @@ footer{text-align:center;padding:26px;background:#111;font-size:18px;color:#999;
 .ban-card{display:flex;gap:18px;align-items:center;padding:16px 20px;margin-bottom:16px;background:#4a2a2a;border:3px solid;border-color:#d06a6a #3a1010 #3a1010 #d06a6a}
 .ban-card .ban-head{margin:0;width:64px;height:64px;flex-shrink:0}
 @media(max-width:600px){.logo-title{font-size:26px}.tab-btn{font-size:9px;padding:10px 8px}h2.section-title{font-size:18px}.grid2{grid-template-columns:1fr}.acc-skin{margin:0 auto}}
+
+/* ===== SYLWESTER ===== */
+.cd{display:inline-block;margin-top:30px;padding:18px 20px;max-width:100%}
+.cd-title{font-family:'Press Start 2P';font-size:12px;color:#ffd24a;line-height:1.6;margin-bottom:14px}
+.cd-row{display:flex;gap:10px;justify-content:center}
+.cd-row div{min-width:68px;padding:12px 4px 6px;background:#14142b;border:3px solid #000}
+.cd-row b{display:block;font-family:'Press Start 2P';font-size:24px;font-weight:400;color:#ffd24a}
+.cd-replay{display:none;margin-top:12px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#show{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:rgba(5,6,24,.94);cursor:pointer}
+#show.on{display:flex}
+#show.on~#fx{z-index:960}
+.big{font-family:'Press Start 2P';font-size:clamp(46px,15vw,170px);color:#ffd24a;text-shadow:6px 6px 0 #8a2a6a}
+.big.shake{animation:shake .12s linear infinite}
+.big.new{animation:boomIn 1s cubic-bezier(.2,1.6,.4,1) both}
+.wish{font-family:'Press Start 2P';font-size:clamp(12px,3.4vw,26px);line-height:1.8;margin-top:28px;padding:0 16px;min-height:2em}
+@keyframes shake{25%{transform:translate(-8px,4px) rotate(-2deg)}75%{transform:translate(8px,-4px) rotate(2deg)}}
+@keyframes boomIn{from{transform:scale(0) rotate(-30deg);opacity:0}}
+body.ny{background:#070820}
+body.ny .sky{background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 15%,#fff,transparent),radial-gradient(1px 1px at 45% 55%,#fff,transparent),radial-gradient(2px 2px at 90% 45%,#ffd24a,transparent),linear-gradient(#070820 0,#1b1650 72%,#e8f2ff 73%,#b8cbea 80%,#3a2714 81%)}
+body.ny .sun{background:#eef3ff;border-radius:50%;box-shadow:0 0 50px rgba(200,215,255,.8)}
+body.ny .cloud{display:none}
+body.ny header{background:linear-gradient(rgba(7,8,32,.6),rgba(43,20,80,.85))}
+body.ny header::before{background:repeating-linear-gradient(90deg,#ffd24a 0 16px,#8a2a6a 16px 32px)}
+body.ny .logo-title,body.ny h2.section-title,body.ny .stat-block .num{color:#ffd24a}
+body.ny .logo-title{text-shadow:4px 4px 0 #8a2a6a,0 0 24px rgba(255,210,74,.7)}
+body.ny .pixel-panel{background:linear-gradient(#2c2760,#1d1944);border-color:#ffd24a #6b4a10 #6b4a10 #ffd24a}
+body.ny nav{background:#14112f}
+body.ny .tab-btn.active{background:#8a2a6a;border-color:#d06aaa #401030 #401030 #d06aaa}
+body.ny .grass-strip{background:repeating-linear-gradient(90deg,#ffd24a 0 22px,#8a2a6a 22px 44px);border-color:#fff3b0 #3a1030}
+@media(max-width:420px){.cd-row{gap:6px}.cd-row div{min-width:58px}.cd-row b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -125,6 +156,11 @@ footer{text-align:center;padding:26px;background:#111;font-size:18px;color:#999;
   <div class="hero-row">
     <div class="ip-box" onclick="copyIP()">brajanowo123.aternos.me</div>
     <div class="srv"><span class="dot" id="srvDot"></span><span id="srvTxt">Sprawdzam serwer...</span></div>
+  </div>
+  <div class="cd pixel-panel">
+    <div class="cd-title" id="cdTitle">Do Nowego Roku 2027 zostało</div>
+    <div class="cd-row" id="cdRow"><div><b id="cdD">00</b>dni</div><div><b id="cdH">00</b>godz</div><div><b id="cdM">00</b>min</div><div><b id="cdS">00</b>sek</div></div>
+    <button class="btn small cd-replay" id="replay">Odpal fajerwerki jeszcze raz</button>
   </div>
 </header>
 
@@ -505,6 +541,77 @@ setInterval(()=>{
   });
   if(expired){renderAccount()}
 },1000);
+</script>
+
+<div id="show" role="dialog" aria-label="Nowy Rok"><div class="big" id="bigYear">2026</div><div class="wish" id="wish"></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+// ===== SYLWESTER =====
+(()=>{
+const LATA='3'; // wiek serwera po północy
+const TEST=new URLSearchParams(location.search).has('test');
+const TARGET=TEST?Date.now()+10000:new Date(2027,0,1).getTime();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const q=id=>document.getElementById(id),cv=q('fx'),c=cv.getContext('2d');
+const COL=['#ffd24a','#ff5a8a','#5ad1ff','#7dff4a','#c78bff','#fff'];
+let parts=[],rockets=[],party=0,done=false,timers=[],loop=false;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size();addEventListener('resize',size);
+function burst(x,y){const col=COL[Math.random()*COL.length|0];for(let i=0;i<70;i++){const a=rnd(0,6.283),v=rnd(1,6);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(50,90),col,s:4})}}
+function launch(){rockets.push({x:rnd(.1,.9)*cv.width,y:cv.height,ty:rnd(.1,.5)*cv.height})}
+function frame(){
+  c.clearRect(0,0,cv.width,cv.height);
+  if(Date.now()<party?Math.random()<.09:Math.random()<.008)launch();
+  rockets=rockets.filter(r=>{r.y-=11;c.fillStyle='#fff3b0';c.fillRect(r.x,r.y,4,10);if(r.y<=r.ty){burst(r.x,r.y);return false}return true});
+  parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.vx*=.98;p.l--;c.globalAlpha=Math.max(0,Math.min(1,p.l/40));c.fillStyle=p.col;c.fillRect(p.x,p.y,p.s,p.s);return p.l>0});
+  c.globalAlpha=1;requestAnimationFrame(frame);
+}
+function startFx(){if(!loop&&!calm){loop=true;frame()}}
+// rozbija napis 2026 na piksele
+function shatter(el){
+  const r=el.getBoundingClientRect(),o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;
+  const g=o.getContext('2d',{willReadFrequently:true});
+  g.font=getComputedStyle(el).fontSize+" 'Press Start 2P',monospace";g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';
+  g.fillText('2026',r.left+r.width/2,r.top+r.height/2);
+  const d=g.getImageData(0,0,o.width,o.height).data,cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let y=0;y<o.height;y+=7)for(let x=0;x<o.width;x+=7)if(d[(y*o.width+x)*4+3]>128)
+    parts.push({x,y,vx:(x-cx)*rnd(.02,.08),vy:(y-cy)*rnd(.03,.12)-rnd(0,4),l:rnd(60,120),col:COL[Math.random()*3|0],s:7});
+}
+function newYearData(){
+  document.body.classList.add('ny');
+  document.title='Szczęśliwego 2027! - Brajanowo';
+  document.querySelector('.logo-sub').textContent='Miasto, które rośnie od '+LATA+' lat. Rok 2027 to nowy rozdział!';
+  document.querySelector('#home .info-card p').textContent='Brajanowo to miasto, które zaczęło się już '+LATA+' lata temu jako mała osada na skraju mapy - dziś to jeden z najbardziej rozpoznawalnych punktów naszego świata.';
+  document.querySelector('#home .stat-block .num').textContent=LATA+' lata';
+  document.querySelector('footer').innerHTML='Brajanowo &copy; 2024-2027 - Szczęśliwego Nowego Roku!';
+  document.querySelector('.logo-sub').textContent='Miasto, które rośnie od '+LATA+' lat. Rok 2027 to nowy rozdział!';
+  q('cdTitle').textContent='Szczęśliwego Nowego Roku 2027!';
+  q('cdRow').style.display='none';q('replay').style.display='inline-block';
+}
+function close(){timers.forEach(clearTimeout);q('show').classList.remove('on');newYearData()}
+async function show(){
+  timers.forEach(clearTimeout);startFx();
+  const y=q('bigYear'),w=q('wish');y.className='big';y.textContent='2026';y.style.visibility='';w.textContent='Żegnamy stary rok...';
+  q('show').classList.add('on');
+  try{await document.fonts.load("40px 'Press Start 2P'")}catch(e){}
+  const at=(ms,f)=>timers.push(setTimeout(f,ms));
+  timers=[];
+  at(900,()=>{if(!calm)y.classList.add('shake')});
+  at(2400,()=>{y.classList.remove('shake');if(!calm)shatter(y);y.style.visibility='hidden';w.textContent=''});
+  at(3600,()=>{y.textContent='2027';y.style.visibility='';y.classList.add('new');w.textContent='Szczęśliwego Nowego Roku, Brajanowo!';party=Date.now()+9000;newYearData();for(let i=0;i<6;i++)launch()});
+  at(11000,close);
+}
+function tick(){
+  if(done)return;
+  const s=Math.max(0,Math.ceil((TARGET-Date.now())/1000)),f=n=>String(n).padStart(2,'0');
+  q('cdD').textContent=f(s/86400|0);q('cdH').textContent=f(s%86400/3600|0);q('cdM').textContent=f(s%3600/60|0);q('cdS').textContent=f(s%60);
+  if(s===0){done=true;show()}
+}
+q('show').onclick=close;q('replay').onclick=show;
+startFx();tick();setInterval(tick,250);
+})();
 </script>
 </body>
 </html>
